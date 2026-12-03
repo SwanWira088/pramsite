@@ -2,12 +2,12 @@
   <div class="report-page">
     <header class="report-hero" v-reveal>
       <div class="report-hero-copy">
-        <p class="eyebrow">Praktik Kerja Lapangan 2025/2026</p>
+        <p class="eyebrow">Praktik Kerja Lapangan 2026 : 2027</p>
         <h2>Tentang</h2>
         <p class="about-subtitle">Tentang PKL dan Tempat Pelaksanaan PKL</p>
         <p>
-          Catatan perjalanan Praktik Kerja Lapangan di
-          <strong>PT Cerebrum Edukanesia Nusantara</strong> — perusahaan teknologi
+          Catatan perjalanan PKL di
+          <strong>PT Cerebrum Edukanesia Nusantara.</strong> perusahaan teknologi
           pendidikan yang membangun ekosistem bimbel online di Indonesia.
         </p>
       </div><div class="hero-chips">
@@ -24,7 +24,7 @@
 
           <button @click="toggleAutoScroll" class="btn-scroll" :class="{ active: isScrolling }">
             <span class="scroll-icon">{{ isScrolling ? '❚❚' : '▶' }}</span>
-            {{ isScrolling ? 'Jeda' : 'Gulir otomatis' }}
+            {{ isScrolling ? 'Jeda' : 'Scroll otomatis' }}
           </button>
 
           <div class="speed-control">
@@ -63,23 +63,23 @@
           <div class="prose">
             <h3>1.1 Latar Belakang</h3>
             <p>
-              Laporan ini disusun sebagai bukti portofolio pelaksanaan Praktik Kerja
-              Lapangan (PKL) sekaligus salah satu syarat kelulusan pada Kompetensi
-              Keahlian Pengembangan Perangkat Lunak dan Gim di SMK Yadika Soreang.
+              Laporan ini disusun sebagai kenangan di portofolio dan pelaksanaan Praktik Kerja
+              Lapangan (PKL) sekaligus menyimpan dokumentasi untuk kelulusan pada Kompetensi
+              Keahlian RPL di SMK YS.
               PKL menjadi jembatan antara pembelajaran di sekolah dan kebutuhan nyata
               dunia kerja, terutama di industri teknologi yang bergerak sangat cepat.
             </p>
             <p>
-              Melalui PKL, siswa tidak hanya dituntut menguasai teknis pemrograman,
+              Melalui PKL, Wira tidak hanya dituntut menguasai teknis pemrograman,
               tetapi juga belajar berkomunikasi, bekerja dalam tim, mengelola waktu,
               dan beradaptasi dengan budaya kerja profesional.
             </p>
 
             <h3>1.2 Tujuan PKL</h3>
             <ul class="point-list">
-              <li>Mengenalkan siswa pada lingkup kerja nyata di industri pendidikan.</li>
+              <li>Mengenalkan Wira pada lingkup kerja nyata di industri pendidikan.</li>
               <li>Melatih keterampilan teknis dan non-teknis yang relevan dengan jurusan.</li>
-              <li>Mempersiapkan mental serta kesiapan siswa setelah lulus sekolah.</li>
+              <li>Mempersiapkan mental serta kesiapan Wira setelah lulus sekolah.</li>
               <li>Menumbuhkan sikap disiplin, tanggung jawab, dan kemandirian.</li>
             </ul>
 
@@ -149,7 +149,7 @@
                 <span>Platform Digital</span>
               </div>
               <div class="stat-item">
-                <strong>50–200</strong>
+                <strong>50 – 200</strong>
                 <span>Karyawan</span>
               </div>
             </div>
@@ -328,9 +328,9 @@ const companyFacts = [
   { label: 'Nama Perusahaan', value: 'PT Cerebrum Edukanesia Nusantara' },
   { label: 'Bidang Usaha', value: 'Teknologi Pendidikan / Bimbel Online' },
   { label: 'Tahun Berdiri', value: '2018' },
-  { label: 'Pendiri', value: 'Alif Towe & Aditya' },
+  { label: 'Pendiri', value: 'Bang Alif Towew & Bang Aditya' },
   { label: 'Kantor Pusat', value: 'Margahurip, Banjaran, Kab. Bandung, Jawa Barat 40377' },
-  { label: 'Jumlah Karyawan', value: '50–200 orang' },
+  { label: 'Jumlah Karyawan', value: '50 – 200 orang' },
   { label: 'Website', value: 'cerebrumcorp.id · cerebrum.id' },
   { label: 'Instagram', value: '@allaboutcere' },
   { label: 'Email', value: 'office@cerebrum.id' },

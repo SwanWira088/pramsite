@@ -1,11 +1,11 @@
 <template>
   <div class="profile-page">
     <header class="page-head" v-reveal>
-      <p class="eyebrow">Data diri</p>
-      <h2>Pramudya Wira Andhara</h2>
+      <p class="eyebrow">Data Wiya</p>
+      <h2>CALLYSTA INDHIRA</h2>
       <p>
-        Siswa Pengembangan Perangkat Lunak dan Gim yang sedang menjalani PKL di perusahaan
-        teknologi pendidikan, sambil memperdalam pengembangan web.
+        Seorang Wiya lagi menjalani PKL di perusahaan
+        Cerebrum, sambil memperdalam pengembangan web nya.
       </p>
     </header>
 
@@ -14,7 +14,7 @@
         <div class="portrait-frame">
           <img src="../assets/potoprofilwira.png" alt="Foto Pramudya Wira Andhara" />
         </div>
-        <figcaption>Peserta PKL 2025/2026</figcaption>
+        <figcaption>Peserta Surga Firdaus (AAMIIN)</figcaption>
       </figure>
 
       <div class="profile-body" v-reveal="160">
@@ -33,11 +33,11 @@
           <div class="progress-bar-bg" role="progressbar" :aria-valuenow="pklProgress" aria-valuemin="0" aria-valuemax="100">
             <div class="progress-bar-fill" :style="{ width: shownProgress + '%' }"></div>
           </div>
-          <p class="progress-note">Terus bertumbuh, sedikit demi sedikit.</p>
+          <p class="progress-note">ini progres nyata dan jujur, ini sama dengan absensi.</p>
         </div>
 
         <div>
-          <h3>Teknologi yang dipelajari</h3>
+          <h3>Skill yang dimiliki</h3>
           <ul class="chip-list">
             <li v-for="tech in techSkills" :key="tech">{{ tech }}</li>
           </ul>
@@ -55,13 +55,13 @@ const shownProgress = ref(0)
 let progressTimer = null
 
 const facts = [
-  { label: 'NIS / NISN', value: '0081756602' },
-  { label: 'Sekolah', value: 'SMK Yadika Soreang' },
-  { label: 'Jurusan', value: 'Rekayasa Perangkat Lunak (PPLG)' },
+  { label: 'NISN', value: '0081756602' },
+  { label: 'Sekolah', value: 'SMK yonglet' },
+  { label: 'Jurusan', value: 'RPL' },
   { label: 'Tempat PKL', value: 'PT Cerebrum Edukanesia Nusantara' },
 ]
 
-const techSkills = ['HTML', 'CSS', 'JavaScript', 'Vue.js', 'Laravel', 'PHP']
+const techSkills = ['HTML', 'CSS', 'JavaScript', 'Vue.js', 'Laravel', 'PHP', 'Vercel', 'Github', 'Editing Video', 'Editing Design', 'Vibe coding', 'Prompter', 'Brainstormer', 'Housekeeping', 'Sisa nya kontak aja']
 
 onMounted(() => {
   progressTimer = setTimeout(() => {
