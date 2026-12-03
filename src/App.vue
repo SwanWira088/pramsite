@@ -115,7 +115,7 @@ onUnmounted(() => {
     <router-link v-for="item in navItems" :key="item.to" :to="item.to" class="mobile-link" @click="closeMenu">
       {{ item.label }}
     </router-link>
-    <p class="mobile-note">PKL 2025/2026 · PT Cerebrum Edukanesia Nusantara</p>
+    <p class="mobile-note">Wiya PKL Di · PT Cerebrum Edukanesia Nusantara</p>
   </div>
 
   <main id="konten" class="main-content" tabindex="-1">
@@ -143,8 +143,8 @@ onUnmounted(() => {
         <div>
           <span class="footer-brand">Pramudya Wira Andhara</span>
           <p>
-            Website portofolio Praktik Kerja Lapangan di PT Cerebrum Edukanesia Nusantara,
-            disusun oleh siswa XI PPLG 2 SMK Yadika Soreang.
+            Website portofolio PKL di PT Cerebrum,
+            disusun sama Wiya sama V.
           </p>
         </div>
         <div>
@@ -158,15 +158,15 @@ onUnmounted(() => {
         <div>
           <h4>Informasi</h4>
           <ul class="footer-links">
-            <li>PKL 2025/2026</li>
-            <li>SMK Yadika Soreang</li>
-            <li>Kabupaten Bandung, Jawa Barat</li>
+            <li>PKL 2026 : 2027</li>
+            <li>SMK aja</li>
+            <li>Kabupaten, Barat</li>
           </ul>
         </div>
       </div>
       <div class="footer-bottom" v-reveal>
-        <span>© 2026 Pramudya Wira Andhara</span>
-        <span>Portofolio PKL · SWAN</span>
+        <span>© Copyright 17052009 Pramudya Wira Andhara</span>
+        <span>Portofolio V · Wiya</span>
       </div>
     </div>
   </footer>

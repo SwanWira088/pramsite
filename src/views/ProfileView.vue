@@ -50,7 +50,7 @@
 <script setup>
 import { ref, onMounted, onUnmounted } from 'vue'
 
-const pklProgress = ref(8.3)
+const pklProgress = ref(28.33)
 const shownProgress = ref(0)
 let progressTimer = null
 
