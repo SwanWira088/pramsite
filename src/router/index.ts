@@ -1,22 +1,14 @@
-import { createRouter, createWebHistory } from 'vue-router'
-import HomeView from '../views/HomeView.vue'
-import ProfileView from '../views/ProfileView.vue'
-import SchoolView from '../views/SchoolView.vue'
+import { createRouter, createWebHashHistory } from 'vue-router'
+import Home from '../views/HomeView.vue'
+import Profile from '../views/ProfileView.vue'
+import School from '../views/SchoolView.vue'
 import ClassView from '../views/ClassView.vue'
-import ReportView from '../views/ReportView.vue'
-import ContactView from '../views/ContactView.vue'
-
-const router = createRouter({
-  history: createWebHistory(import.meta.env.BASE_URL),
-  routes: [
-    { path: '/', name: 'home', component: HomeView },
-    { path: '/profile', name: 'profile', component: ProfileView },
-    { path: '/school', name: 'school', component: SchoolView },
-    { path: '/class', name: 'class', component: ClassView },
-    { path: '/report', name: 'report', component: ReportView },
-    { path: '/contact', name: 'contact', component: ContactView },
-    { path: '/:pathMatch(.*)*', redirect: '/' },
-  ],
-})
-
-export default router
+import About from '../views/ReportView.vue'
+import Journal from '../views/JournalView.vue'
+import Library from '../views/LibraryView.vue'
+import Contact from '../views/ContactView.vue'
+export default createRouter({ history: createWebHashHistory(), routes: [
+  {path:'/',component:Home}, {path:'/profile',component:Profile}, {path:'/school',component:School},
+  {path:'/class',component:ClassView}, {path:'/tentang',component:About}, {path:'/report',redirect:'/tentang'},
+  {path:'/jurnal',component:Journal}, {path:'/library',component:Library}, {path:'/shelf',redirect:'/library'}, {path:'/contact',component:Contact}, {path:'/:pathMatch(.*)*',redirect:'/'}
+] })

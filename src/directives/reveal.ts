@@ -1,49 +1,19 @@
 import type { Directive } from 'vue'
-
-type RevealValue = number | undefined
-
-let observer: IntersectionObserver | null = null
-
-const getObserver = () => {
-  if (observer) return observer
-
-  if (typeof window === 'undefined' || !('IntersectionObserver' in window)) {
-    return null
-  }
-
-  observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible')
-          observer?.unobserve(entry.target)
-        }
-      })
-    },
-    { threshold: 0.12, rootMargin: '0px 0px -40px 0px' },
-  )
-
-  return observer
-}
-
-export const reveal: Directive<HTMLElement, RevealValue> = {
+const observers = new WeakMap<HTMLElement, IntersectionObserver>()
+export const reveal: Directive<HTMLElement, number> = {
   mounted(el, binding) {
+    if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return
     el.classList.add('reveal')
-
-    if (binding.value) {
-      el.style.transitionDelay = `${binding.value}ms`
-    }
-
-    const activeObserver = getObserver()
-
-    if (!activeObserver) {
-      el.classList.add('is-visible')
-      return
-    }
-
-    activeObserver.observe(el)
+    const observer = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) {
+        el.style.transitionDelay = `${Math.min(Number(binding.value) || 0, 250)}ms`
+        el.classList.add('is-visible')
+        el.addEventListener('transitionend', () => { el.style.transitionDelay = '' }, { once: true })
+        observer.disconnect()
+      }
+    }, { threshold: 0.06 })
+    observers.set(el, observer)
+    observer.observe(el)
   },
-  unmounted(el) {
-    observer?.unobserve(el)
-  },
+  unmounted(el) { observers.get(el)?.disconnect(); observers.delete(el) }
 }

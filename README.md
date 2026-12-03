@@ -1,42 +1,45 @@
-# pklwebwira
+# SWAN — Edition III / Portofolio Pramudya Wira Andhara
 
-This template should help get you started developing with Vue 3 in Vite.
+Website Vue 3 + Vue Router + Vite, dengan 8 halaman. Warna permanen: Ink Navy `#1f2d46`, Parchment `#f4ecdc`, Burgundy Leather `#6b2d3a`. Tidak ada pemilih tema/warna. Permukaan solid matte, kaca transparan memakai backdrop blur, rim specular netral dan highlight yang mengikuti pointer. Kaca bukan implementasi shader Apple asli; tampilannya bergantung browser. Font menggunakan stack serif Baskerville/Palatino/Georgia dan sans-serif Avenir/Segoe UI; font aktual bergantung perangkat.
 
-## Recommended IDE Setup
+## Menjalankan
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
-
-## Recommended Browser Setup
-
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
-
-## Type Support for `.vue` Imports in TS
-
-TypeScript cannot handle type information for `.vue` imports by default, so we replace the `tsc` CLI with `vue-tsc` for type checking. In editors, we need [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) to make the TypeScript language service aware of `.vue` types.
-
-## Customize configuration
-
-See [Vite Configuration Reference](https://vite.dev/config/).
-
-## Project Setup
+Node.js versi 18+ (disarankan 22). Ekstrak ZIP, buka folder yang berisi package.json, lalu:
 
 ```sh
 npm install
-```
-
-### Compile and Hot-Reload for Development
-
-```sh
 npm run dev
 ```
 
-### Type-Check, Compile and Minify for Production
+Untuk produksi: `npm run build` dan deploy folder `dist/`. Router memakai hash sehingga bisa dipakai pada hosting statis.
 
-```sh
-npm run build
+## Mengisi dokumentasi (pemilik source code)
+
+1. Simpan foto di `public/journal/`, misalnya `pkl-01.jpg`.
+2. Buka `src/data/journal.js` dan ubah objek yang diinginkan.
+
+```js
+{ id: 'j01', image: 'journal/pkl-01.jpg', title: 'Judul dokumentasi', date: '2026-12-03', category: 'Kegiatan PKL', description: 'Tulis deskripsi kegiatan yang sebenarnya.', alt: 'Deskripsi visual foto' },
 ```
+
+Tersedia 24 slot awal. Tambahkan objek baru dengan ID unik sebanyak yang diperlukan. Foto tidak diunggah lewat browser; tidak ada database, fitur edit, hapus, upload, atau penyimpanan lokal. Pengunjung hanya melihat, mencari, memfilter dan memperbesar foto. Slot kosong ditampilkan secara eksplisit. Untuk menyembunyikan slot yang tidak digunakan, hapus objeknya dari array. Foto yang dipublikasikan akan dapat diakses pengunjung hosting; hindari foto privat atau yang belum mendapat izin.
+
+## Mengisi Library
+
+Simpan cover di `public/library/`. Edit `src/data/library.js` dengan data karya, kreator, kutipan dan ulasan pribadi satu paragraf. Contoh:
+
+```js
+{ id: 'l01', category: 'Novel', title: 'Judul novel', creator: 'Nama penulis', cover: 'library/cover.jpg', quote: 'Kutipan singkat yang diizinkan', review: 'Tulis ulasan pribadi di sini.', example: false },
+```
+
+Kategori: Novel, Film, Komik, Playlist. 8 slot awal, termasuk 4 contoh editorial (bukan preferensi pribadi terkonfirmasi) dan 4 slot kosong. Kutipan favorit belum diisi agar tidak mengarang. Tambahkan atau hapus objek dan set `example: false` setelah mengisi. Cover belum disediakan; gunakan gambar yang berhak dipublikasikan. Jika cover kosong, kartu tipografi otomatis ditampilkan.
+
+## Struktur
+
+- `src/assets/theme.css`: palet, layout, glass, animasi, responsive CSS.
+- `src/directives/`: reveal blur-in, motion konten, highlight kaca.
+- `src/views/`: 8 halaman.
+- `src/data/`: data dokumentasi dan media.
+- `public/`: ikon dan aset publik.
+
+Tidak ada library animasi tambahan; mengikuti prefers-reduced-motion. Foto referensi tekstur logo asli belum tersedia, sehingga wordmark SWAN dibuat memakai tipografi serif dan material bening netral.

@@ -1,0 +1,28 @@
+// Tambahkan atau ubah objek di bawah ini. Foto disimpan di public/journal/.
+// image: "journal/nama-foto.jpg" (tanpa slash depan). ID harus unik.
+export const journalEntries = [
+  { id: 'j01', image: '', title: 'Dokumentasi 01', date: '', category: 'Kegiatan PKL', description: 'Deskripsi foto belum diisi.', alt: '' },
+  { id: 'j02', image: '', title: 'Dokumentasi 02', date: '', category: 'Kegiatan PKL', description: 'Deskripsi foto belum diisi.', alt: '' },
+  { id: 'j03', image: '', title: 'Dokumentasi 03', date: '', category: 'Kegiatan PKL', description: 'Deskripsi foto belum diisi.', alt: '' },
+  { id: 'j04', image: '', title: 'Dokumentasi 04', date: '', category: 'Kegiatan PKL', description: 'Deskripsi foto belum diisi.', alt: '' },
+  { id: 'j05', image: '', title: 'Dokumentasi 05', date: '', category: 'Kegiatan PKL', description: 'Deskripsi foto belum diisi.', alt: '' },
+  { id: 'j06', image: '', title: 'Dokumentasi 06', date: '', category: 'Kegiatan PKL', description: 'Deskripsi foto belum diisi.', alt: '' },
+  { id: 'j07', image: '', title: 'Dokumentasi 07', date: '', category: 'Proyek & belajar', description: 'Deskripsi foto belum diisi.', alt: '' },
+  { id: 'j08', image: '', title: 'Dokumentasi 08', date: '', category: 'Proyek & belajar', description: 'Deskripsi foto belum diisi.', alt: '' },
+  { id: 'j09', image: '', title: 'Dokumentasi 09', date: '', category: 'Proyek & belajar', description: 'Deskripsi foto belum diisi.', alt: '' },
+  { id: 'j10', image: '', title: 'Dokumentasi 10', date: '', category: 'Proyek & belajar', description: 'Deskripsi foto belum diisi.', alt: '' },
+  { id: 'j11', image: '', title: 'Dokumentasi 11', date: '', category: 'Proyek & belajar', description: 'Deskripsi foto belum diisi.', alt: '' },
+  { id: 'j12', image: '', title: 'Dokumentasi 12', date: '', category: 'Proyek & belajar', description: 'Deskripsi foto belum diisi.', alt: '' },
+  { id: 'j13', image: '', title: 'Dokumentasi 13', date: '', category: 'Kebersamaan', description: 'Deskripsi foto belum diisi.', alt: '' },
+  { id: 'j14', image: '', title: 'Dokumentasi 14', date: '', category: 'Kebersamaan', description: 'Deskripsi foto belum diisi.', alt: '' },
+  { id: 'j15', image: '', title: 'Dokumentasi 15', date: '', category: 'Kebersamaan', description: 'Deskripsi foto belum diisi.', alt: '' },
+  { id: 'j16', image: '', title: 'Dokumentasi 16', date: '', category: 'Kebersamaan', description: 'Deskripsi foto belum diisi.', alt: '' },
+  { id: 'j17', image: '', title: 'Dokumentasi 17', date: '', category: 'Kebersamaan', description: 'Deskripsi foto belum diisi.', alt: '' },
+  { id: 'j18', image: '', title: 'Dokumentasi 18', date: '', category: 'Kebersamaan', description: 'Deskripsi foto belum diisi.', alt: '' },
+  { id: 'j19', image: '', title: 'Dokumentasi 19', date: '', category: 'Momen pribadi', description: 'Deskripsi foto belum diisi.', alt: '' },
+  { id: 'j20', image: '', title: 'Dokumentasi 20', date: '', category: 'Momen pribadi', description: 'Deskripsi foto belum diisi.', alt: '' },
+  { id: 'j21', image: '', title: 'Dokumentasi 21', date: '', category: 'Momen pribadi', description: 'Deskripsi foto belum diisi.', alt: '' },
+  { id: 'j22', image: '', title: 'Dokumentasi 22', date: '', category: 'Momen pribadi', description: 'Deskripsi foto belum diisi.', alt: '' },
+  { id: 'j23', image: '', title: 'Dokumentasi 23', date: '', category: 'Momen pribadi', description: 'Deskripsi foto belum diisi.', alt: '' },
+  { id: 'j24', image: '', title: 'Dokumentasi 24', date: '', category: 'Momen pribadi', description: 'Deskripsi foto belum diisi.', alt: '' },
+]
