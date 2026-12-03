@@ -43,3 +43,7 @@ Kategori: Novel, Film, Komik, Playlist. 8 slot awal, termasuk 4 contoh editorial
 - `public/`: ikon dan aset publik.
 
 Tidak ada library animasi tambahan; mengikuti prefers-reduced-motion. Foto referensi tekstur logo asli belum tersedia, sehingga wordmark SWAN dibuat memakai tipografi serif dan material bening netral.
+
+
+## V3.0.1 — Perbaikan build Vercel
+Salin seluruh file ke root repo, termasuk ketiga tsconfig dan vercel.json. Ganti konfigurasi tsconfig lama (termasuk referensi @tsconfig/node24). Hapus konfigurasi template yang tidak dipakai, dan perbarui package-lock.json dengan npm install apabila lockfile lama masih ada. Commit dan push ke main. Framework Vite, build npm run build, output dist.
