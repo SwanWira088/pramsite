@@ -15,7 +15,7 @@ const close = () => dialog.value?.close()
 <template>
   <div class="journal-page">
     <header class="archive-hero" v-reveal>
-      <div><p class="eyebrow">SWAN / Arsip visual</p><h1>Dokumentasi<br />Portofolio.</h1><p class="archive-lead">Pramudya Wira Andhara — potongan perjalanan, proses belajar, dan momen yang layak dikenang.</p></div>
+      <div><p class="eyebrow">SWAN / Arsip cees ah</p><h1>Dokumentasi<br />ajah.</h1><p class="archive-lead">Swan Indi Reza, madep proses belajar, dan momen yang layak selalu dikenang.</p></div>
       <div class="archive-number" v-glass><strong>{{ journalEntries.length }}</strong><span>ruang dokumentasi</span></div>
     </header>
     <div class="archive-toolbar" v-reveal>
@@ -24,7 +24,7 @@ const close = () => dialog.value?.close()
       </div>
       <label class="search-box"><input v-model="query" type="search" placeholder="Cari dokumentasi" aria-label="Cari dokumentasi" /></label>
     </div>
-    <p class="archive-count" aria-live="polite">{{ entries.length }} dokumentasi · {{ journalEntries.filter(x => x.image).length }} foto ditambahkan melalui source code</p>
+    <p class="archive-count" aria-live="polite">{{ entries.length }} dokumentasi · {{ journalEntries.filter(x => x.image).length }} foto foto kece ada disini</p>
     <div class="archive-grid">
       <article v-for="(entry,i) in entries" :key="entry.id" class="archive-card" v-reveal="(i%3)*55">
         <button v-if="entry.image && !failed[entry.id]" class="archive-image" @click="open(entry)" :aria-label="'Lihat foto '+entry.title">
