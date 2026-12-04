@@ -1,0 +1,108 @@
+/* SWAN IV — optical glass system. Only the three original brand hues are used;
+   white specular highlights and neutral shadows simulate light on glass. */
+:root {
+  --glass-paper: rgba(244,236,220,.65);
+  --glass-navy: rgba(31,45,70,.085);
+  --glass-wine: rgba(107,45,58,.10);
+  --glass-depth: 0 2px 3px rgba(31,45,70,.11), 0 12px 22px -10px rgba(31,45,70,.31), 0 27px 55px -30px rgba(31,45,70,.36), inset 0 2px 2px rgba(255,255,255,.96), inset 2px 0 3px rgba(255,255,255,.72), inset 0 -4px 7px rgba(31,45,70,.12), inset -2px -1px 3px rgba(255,255,255,.55);
+  --glass-raised: 0 5px 8px rgba(31,45,70,.12), 0 22px 36px -15px rgba(31,45,70,.36), inset 0 2px 3px rgba(255,255,255,.98), inset 2px 0 4px rgba(255,255,255,.75), inset 0 -5px 9px rgba(31,45,70,.16);
+  --glass-pressed: 0 2px 4px rgba(31,45,70,.17), inset 0 3px 7px rgba(31,45,70,.18), inset 0 -1px 2px rgba(255,255,255,.8);
+  --radius: 24px;
+}
+/* Real backdrop content for the lenses, with restrained matte brand accents. */
+body { background:var(--paper); }
+body::before { content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+  background: radial-gradient(ellipse at 6% 12%,rgba(31,45,70,.19),transparent 43%), radial-gradient(ellipse at 96% 57%,rgba(107,45,58,.19),transparent 39%), radial-gradient(ellipse at 15% 95%,rgba(31,45,70,.10),transparent 37%), var(--paper); }
+body::after { content:""; position:fixed; inset:0; z-index:-1; pointer-events:none; opacity:.45;
+  background:repeating-linear-gradient(125deg,transparent 0 125px,rgba(255,255,255,.19) 126px 127px,transparent 128px 240px); }
+/* Layered optical material. No pseudo overlays on ordinary controls; gradients
+   are painted below content, so pointer events and text stay untouched. */
+#app :is(.clear-glass,.nav-shell,.mobile-menu,.mobile-link,.nav-link,.menu-toggle,.btn,.chip-btn,.search-box,.copy-btn,.tab,.to-top,.hero-copy,.hero-meta>div,.portrait-frame,.index-item,.page-head,.class-head,.contact-head,.report-hero,.class-stat,.student-card,.student-avatar,.profile-body,.fact-row,.school-panel,.social-card,.social-icon,.meta-block,.message-card,.field input,.field textarea,.social-open,.wa-copy,.btn-scroll,.chapter-list li,.section,.mini-card,.identity-item,.stat-item,.culture-item,.tech-item,.timeline-body,.timeline-dot,.chapter-no,.closing-card,.chip-list li,.hero-chips span,.product-chip,.archive-hero,.archive-card,.archive-image,.archive-dialog,.archive-number,.archive-copy,.shelf-card,.shelf-cover,.shelf-cover-type,.shelf-quote,.shelf-mark>span,.placeholder-frame,.empty-state,.dialog-close,.side-card,.pager-link,.footer-grid>div,.footer-bottom,.progress-bar-bg) {
+  --glass-tint:var(--glass-paper);
+  background: radial-gradient(ellipse at var(--light-x,16%) var(--light-y,0%),rgba(255,255,255,.48),transparent 57%), linear-gradient(145deg,rgba(255,255,255,.49),rgba(255,255,255,.09) 33%,rgba(255,255,255,.015) 66%,rgba(255,255,255,.27)), var(--glass-tint);
+  border:1px solid rgba(255,255,255,.74);
+  border-bottom-color:rgba(31,45,70,.20);
+  border-right-color:rgba(31,45,70,.13);
+  box-shadow:var(--glass-depth);
+  color:var(--ink);
+  -webkit-backdrop-filter:blur(11px) saturate(1.14);backdrop-filter:blur(11px) saturate(1.14);
+  background-clip:padding-box;
+}
+/* Small surfaces nested inside large glass panels need less compositing. */
+#app :is(.hero-meta>div,.fact-row,.student-avatar,.social-icon,.identity-item,.stat-item,.culture-item,.tech-item,.timeline-body,.timeline-dot,.chapter-no,.chip-list li,.hero-chips span,.product-chip,.archive-copy,.shelf-cover-type,.shelf-quote,.field input,.field textarea,.chapter-list li,.nav-link,.footer-grid>div,.footer-bottom) { -webkit-backdrop-filter:none;backdrop-filter:none;--glass-tint:rgba(244,236,220,.20); }
+#app :is(.nav-shell,.nav-shell.scrolled) { --glass-tint:rgba(244,236,220,.78);-webkit-backdrop-filter:blur(17px) saturate(1.16);backdrop-filter:blur(17px) saturate(1.16); }
+#app :is(.brand-mark,.btn-primary,.social-open,.btn-scroll.active,.chip-list li.on,.accent-card,.chapter-list li.reading,.chip-btn.active,.tab.active,.nav-link.is-active,.student-avatar,.social-icon,.closing-card,.library-hero,.shelf-cover.cover-film,.dialog-close) { --glass-tint:rgba(107,45,58,.16);color:var(--leather); }
+#app :is(.archive-hero:not(.library-hero),.archive-number,.class-stat,.shelf-cover:not(.cover-film),.chapter-no,.timeline-dot,.tab.active,.chip-btn.active) { --glass-tint:rgba(31,45,70,.12);color:var(--ink); }
+#app :is(.archive-hero h1,.archive-hero .eyebrow,.archive-number,.tab.active strong,.accent-card h3,.accent-card h4,.accent-card p,.accent-card li,.closing-card p,.chapter-list li.reading .chapter-num) { color:var(--ink); }
+#app :is(.archive-hero .eyebrow,.chapter-no,.chapter-list li.reading,.chapter-list li.reading .chapter-num,.tab.active,.chip-btn.active) { color:var(--leather); }
+#app .nav-link { border-radius:999px; --glass-tint:rgba(244,236,220,.09);box-shadow:inset 0 1px 2px rgba(255,255,255,.8),0 2px 5px rgba(31,45,70,.09); }
+#app .nav-link.is-active { box-shadow:var(--glass-depth); }
+#app .brand-mark { --glass-tint:rgba(244,236,220,.12); }
+#app .mobile-menu { --glass-tint:rgba(244,236,220,.90); }
+#app .mobile-link { border-radius:15px;padding:11px 16px;margin:8px 0; }
+#app :is(.hero-copy,.page-head,.class-head,.contact-head,.report-hero,.section,.empty-state) { border-radius:clamp(20px,3vw,32px);padding:clamp(20px,3.5vw,42px); }
+#app .hero { gap:clamp(24px,3vw,44px); }
+#app .hero-copy .title { font-size:clamp(2.3rem,4.5vw,4rem); }
+#app .hero-meta { border:0;padding-top:0;margin-top:26px; }
+#app .hero-meta>div { border-radius:15px;padding:13px; }
+#app .portrait-frame { --glass-tint:rgba(31,45,70,.14);padding:10px; }
+#app .section { margin-bottom:clamp(25px,4vw,48px); }
+#app .section-head { margin-bottom:24px; }
+#app .chapter-no { border-radius:14px;min-width:55px;padding:9px;text-align:center;font-size:1.95rem; }
+#app :is(.fact-row,.identity-item,.stat-item,.culture-item,.tech-item,.timeline-body,.meta-block) { border-radius:14px;padding:13px; }
+#app .fact-list { display:grid;gap:9px; }
+#app :is(.identity-grid,.tech-grid,.culture-grid) { gap:12px; }
+#app .timeline-body { flex:1;min-width:0; }
+#app .timeline-dot { border-radius:50%; }
+#app .chapter-list { display:grid;gap:7px; }
+#app .chapter-list li { border-radius:12px; }
+#app .chapter-list li button { min-width:0;overflow-wrap:anywhere; }
+#app .archive-image:not(.archive-placeholder) { border-radius:17px; box-shadow:inset 0 1px 4px rgba(255,255,255,.65);padding:0; }
+#app .archive-card { padding:8px;display:flex;flex-direction:column; }
+#app .archive-copy { border-radius:17px;margin-top:8px;flex:1;padding:clamp(14px,2vw,22px); }
+#app .archive-placeholder { border-radius:17px;--glass-tint:rgba(31,45,70,.13); }
+#app .archive-card:nth-child(3n+2) .archive-placeholder { --glass-tint:rgba(107,45,58,.14); }
+#app .shelf-card { padding:8px;gap:8px; }
+#app .shelf-cover { border-radius:17px; }
+#app .shelf-cover-type { border-radius:17px; }
+#app .shelf-copy { padding:clamp(13px,2vw,20px); }
+#app .shelf-quote { border-radius:12px;padding:11px; }
+#app .shelf-mark>span { --glass-tint:rgba(31,45,70,.18); }
+#app .shelf-mark>span:nth-child(2) { --glass-tint:rgba(244,236,220,.55); }
+#app .shelf-mark>span:nth-child(3) { --glass-tint:rgba(107,45,58,.18); }
+#app :is(.portrait-glass,.about-glass,.image-glass,.shelf-label,.shelf-cover-label) { --glass-tint:rgba(31,45,70,.25);color:#fff;text-shadow:0 1px 4px var(--ink),0 0 5px var(--ink);backdrop-filter:blur(4px) saturate(1.2); }
+#app .archive-dialog { --glass-tint:rgba(244,236,220,.90); }
+#app .dialog-close { z-index:3;--glass-tint:rgba(244,236,220,.80); }
+#app .site-footer { background:var(--ink);color:var(--paper);border-top:1px solid rgba(255,255,255,.35); }
+#app :is(.footer-grid>div,.footer-bottom) { --glass-tint:rgba(244,236,220,.09);background:linear-gradient(145deg,rgba(255,255,255,.13),transparent 70%),var(--glass-tint);color:var(--paper);border-color:rgba(255,255,255,.25);border-radius:20px;padding:20px;box-shadow:0 15px 25px -15px rgba(0,0,0,.45),inset 0 1px 2px rgba(255,255,255,.42); }
+#app .footer-grid { gap:18px; }
+#app .footer-bottom { margin-top:20px; }
+#app .progress-bar-bg { border-radius:999px; }
+#app .progress-bar-fill { background:var(--leather);box-shadow:inset 0 1px 2px rgba(255,255,255,.75); }
+#app :is(.field input,.field textarea):focus,#app .search-box:focus-within { box-shadow:var(--glass-depth),0 0 0 2px var(--leather); }
+/* Curved edge glints on the original optical overlays. Preserve positioning. */
+#app .clear-glass::before { z-index:-1;box-shadow:inset 0 2px 4px rgba(255,255,255,.88),inset 0 -3px 7px rgba(31,45,70,.17); }
+#app .clear-glass::after { z-index:2;pointer-events:none; border-width:2px; -webkit-backdrop-filter:none;backdrop-filter:none; }
+/* The pointer system sets these values only for the actively hovered surface.
+   Individual transform properties compose with the existing blur-in transform. */
+.glass-reactive { --tilt-x:0deg;--tilt-y:0deg;transform-style:flat; }
+@media(hover:hover) and (pointer:fine) {
+  #app .glass-reactive:hover { box-shadow:var(--glass-raised); }
+  #app .glass-tilt:hover { rotate:var(--tilt-axis-x,0) var(--tilt-axis-y,1) 0 var(--tilt-angle,0deg);translate:0 -3px; }
+  #app :is(.btn,.chip-btn,.tab,.nav-link,.pager-link,.copy-btn,.social-open,.chapter-list li,.menu-toggle):hover { translate:0 -2px;box-shadow:var(--glass-raised); }
+  #app :is(.btn,.chip-btn,.tab,.nav-link,.copy-btn,.social-open,.menu-toggle,.btn-scroll):active { translate:0 1px;scale:.98;box-shadow:var(--glass-pressed); }
+}
+/* Add the new motion channels without overriding reveal visibility or delay. */
+#app .glass-reactive { transition-property:opacity,filter,transform,translate,rotate,scale,box-shadow,border-color;transition-duration:.42s,.52s,.52s,.24s,.22s,.18s,.24s,.24s;transition-timing-function:var(--ease); }
+@media(max-width:980px){ #app .hero-copy { order:0; } #app .hero .portrait { order:1; } }
+@media(max-width:640px){ #app .hero-copy,#app :is(.page-head,.class-head,.contact-head,.report-hero,.section) { padding:19px; } #app .hero-copy .title { font-size:clamp(2.25rem,9vw,3.2rem); } #app .shelf-card { grid-template-columns:1fr; } #app .shelf-cover,#app .shelf-cover-type { min-height:190px; } #app .footer-grid>div { padding:16px; } #app .section-head { gap:12px; } #app .class-head { align-items:flex-start; } #app .search-box { min-width:0; } #app .mobile-menu { padding-top:100px; } }
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) { #app .glass-reactive { --glass-tint:rgba(244,236,220,.93); } }
+@media(prefers-reduced-motion:reduce){ #app .glass-reactive { rotate:none!important;translate:none!important;scale:none!important;transition:none!important; } }
+/* Stable backdrop in browsers that do not paint negative-z fixed decorations. */
+body { background: radial-gradient(ellipse at 6% 12%,rgba(31,45,70,.16),transparent 43%),radial-gradient(ellipse at 96% 57%,rgba(107,45,58,.17),transparent 39%),radial-gradient(ellipse at 15% 95%,rgba(31,45,70,.09),transparent 37%),var(--paper);background-attachment:fixed; }
+body::before { display:none; }
+@media(hover:hover) and (pointer:fine){.student-grid,.archive-grid,.library-grid,.index-list,.tech-grid,.culture-grid,.two-col {perspective:1100px;} }
+/* Nested glass avoids heavy blur on every child while keeping polished edges. */
+#app .archive-card .archive-copy,#app .shelf-card .shelf-cover-type { --glass-tint:rgba(244,236,220,.18); }
+#app .shelf-cover-label { text-shadow:0 1px 4px var(--ink); }
+@media(prefers-reduced-motion:reduce){ .student-grid,.archive-grid,.library-grid,.index-list,.tech-grid,.culture-grid,.two-col{perspective:none;} }

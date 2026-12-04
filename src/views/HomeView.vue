@@ -61,7 +61,7 @@ const entries = [
   { to: '/profile', title: 'Data Diri', text: 'Identitas Wiya, perkembangan PKL, dan fasilitas software & hardware yang Wiya pakai.' },
   { to: '/school', title: 'Sekolah', text: 'Riwayat pendidikan SD, SMP, sampe Wiya SMK Yadika Soreang.' },
   { to: '/class', title: 'Kelas', text: 'Temen Temen sekelas.' },
-  { to: '/tentang', title: 'Tentang', text: 'Tentang PKL dan tempat pelaksanaannya.' },
+  { to: '/tentang', title: 'Tentang', text: 'Perjalanan pribadi, keterampilan, dan pengalaman Wiya.' },
   { to: '/jurnal', title: 'Jurnal Portofolio', text: 'Galeri Wiya.' },
   { to: '/library', title: 'Library', text: 'Perpustakaan digital Wiya.' },
   { to: '/contact', title: 'Kontak', text: 'Instagram, WhatsApp, dan TikTok biar bisa stalk.' },

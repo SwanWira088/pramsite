@@ -47,3 +47,12 @@ Tidak ada library animasi tambahan; mengikuti prefers-reduced-motion. Foto refer
 
 ## V3.0.1 — Perbaikan build Vercel
 Salin seluruh file ke root repo, termasuk ketiga tsconfig dan vercel.json. Ganti konfigurasi tsconfig lama (termasuk referensi @tsconfig/node24). Hapus konfigurasi template yang tidak dipakai, dan perbarui package-lock.json dengan npm install apabila lockfile lama masih ada. Commit dan push ke main. Framework Vite, build npm run build, output dist.
+
+## Edition IV — 3D Liquid Glass
+
+Revisi berdasarkan `pramsite 2.rar`, bukan ZIP V3 lama. Data, foto jurnal, Library, halaman Tentang, dan navigasi dipertahankan. `src/assets/liquid-glass.css` adalah lapisan material global setelah `theme.css`; `src/directives/liquidGlass.ts` mengelola highlight mengikuti pointer dan tilt maksimal 4 derajat pada kartu. Foto asli tidak diberi filter warna. Palet tetap Ink Navy #1f2d46, Parchment #f4ecdc, Burgundy Leather #6b2d3a, dengan highlight putih transparan. Glass menggunakan CSS backdrop-filter, highlight, dan bayangan berlapis; bukan shader refraction asli Apple. Gerakan tilt dinonaktifkan untuk touch / reduced motion.
+
+### Instalasi ulang (penting)
+`package-lock.json` dari arsip lama merujuk pada Vite 8 dan konfigurasi dependency berbeda dengan package.json Vite 6. File lock tersebut tidak disertakan. Jika menyalin ZIP ke repository lama, **hapus `package-lock.json` lama** secara manual, lalu jalankan `npm install` untuk membuat lock yang sesuai. Gunakan `npm run build` sebelum push. Jangan mengunggah node_modules atau folder .git dari arsip lama. Vercel: Vite, `npm run build`, output `dist`, Node 24.x.
+
+Pemeriksaan: kompilasi SFC Vue dan transpile TS offline berhasil dengan compiler dari arsip; build Vite penuh tidak dapat dilakukan karena DNS registry npm. Pengujian Chromium melalui URL lokal tidak dapat dilakukan karena diblokir kebijakan lingkungan. 

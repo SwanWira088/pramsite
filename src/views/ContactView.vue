@@ -2,10 +2,10 @@
   <div class="contact-page">
     <header class="contact-head" v-reveal>
       <p class="eyebrow">Kontak dan media sosial</p>
-      <h2>Mari terhubung</h2>
+      <h2>STALKING DONG!</h2>
       <p>
-        Ada pertanyaan tentang PKL, ingin berkolaborasi, atau sekadar menyapa?
-        Pilih kanal yang paling nyaman untuk Anda.
+        Ada pertanyaan?, mau josjis josjis an?, atau sekadar euy?
+        Pilih yang paling nyaman buat kamu.
       </p>
     </header>
 
@@ -57,8 +57,8 @@
 
       <aside class="message-card" v-reveal="140">
 
-        <h3>Kirim pesan</h3>
-        <p class="message-sub">Pesan akan dibuka di WhatsApp, lalu Anda tinggal menekan kirim.</p>
+        <h3>Kirim WA</h3>
+        <p class="message-sub">Pesan akan dibuka ke WhatsApp, lalu Anda tinggal kirim.</p>
 
         <form @submit.prevent="sendMessage">
           <label class="field">
@@ -103,7 +103,7 @@ const socials = [
     short: 'IG',
     handle: '@swanwira',
     url: 'https://instagram.com/swanwira',
-    desc: 'Cerita sehari-hari, proses PKL, dan potongan project yang sedang dikerjakan.',
+    desc: 'Gengsi bos.',
     accent: 'social-pink',
   },
   {
@@ -112,7 +112,7 @@ const socials = [
     short: 'WA',
     handle: '0895-2863-3287',
     url: 'https://wa.me/6289528633287',
-    desc: 'Kanal paling cepat untuk tanya-tanya, diskusi, atau kerja sama.',
+    desc: 'hmm enak bgt langsung dpt kontak Wiya.',
     accent: 'social-navy',
   },
   {
@@ -121,7 +121,7 @@ const socials = [
     short: 'TT',
     handle: '@prmwira2',
     url: 'https://www.tiktok.com/@prmwira2',
-    desc: 'Konten ringan, dokumentasi kegiatan, dan sisi lain dari proses belajar.',
+    desc: 'isi hati.',
     accent: 'social-white',
   },
 ]
@@ -168,7 +168,7 @@ const sendMessage = () => {
     return
   }
 
-  const text = `Halo Pramudya! Saya ${form.name.trim()}.\n\n${form.message.trim()}`
+  const text = `hai, aku ${form.name.trim()}.\n\n${form.message.trim()}`
   window.open(`https://wa.me/6289528633287?text=${encodeURIComponent(text)}`, '_blank')
 }
 </script>

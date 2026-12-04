@@ -1,306 +1,116 @@
 <template>
-  <div class="report-page">
-    <header class="report-hero" v-reveal>
+  <div class="report-page personal-about">
+    <header class="report-hero about-hero" v-reveal>
       <div class="report-hero-copy">
-        <p class="eyebrow">Praktik Kerja Lapangan 2026 : 2027</p>
-        <h2>Tentang</h2>
-        <p class="about-subtitle">Tentang PKL dan Tempat Pelaksanaan PKL</p>
-        <p>
-          Catatan perjalanan PKL di
-          <strong>PT Cerebrum Edukanesia Nusantara.</strong> perusahaan teknologi
-          pendidikan yang membangun ekosistem bimbel online di Indonesia.
-        </p>
-      </div><div class="hero-chips">
-        <span>PT Cerebrum Edukanesia Nusantara</span>
-        <span>EdTech · Kab. Bandung</span>
-        <span>Web Development</span>
+        <p class="eyebrow">SWAN · Personal Portfolio</p>
+        <h1>Tentang</h1>
+        <p class="about-subtitle">Pramudya Wira Andhara</p>
+        <p>Sebuah catatan perjalanan pribadi tentang pendidikan, teknologi, pengalaman, dan proses menjadi versi diri yang lebih baik.</p>
+        <div class="hero-chips">
+          <span>Software Development</span><span>Web Development</span><span>Personal Growth</span>
+        </div>
       </div>
+      <figure class="about-portrait" v-reveal="100">
+        <img src="../assets/potoprofilwira.png" alt="Pramudya Wira Andhara" />
+        <figcaption v-glass class="about-glass">SWAN <small>Personal archive</small></figcaption>
+      </figure>
     </header>
 
     <div class="report-layout">
       <aside class="sidebar">
-        <div class="side-card">
-          <h4 class="sidebar-title">Kontrol presentasi</h4>
-
-          <button @click="toggleAutoScroll" class="btn-scroll" :class="{ active: isScrolling }">
-            <span class="scroll-icon">{{ isScrolling ? '❚❚' : '▶' }}</span>
+        <div class="side-card" v-reveal>
+          <h2 class="sidebar-title">Isi perjalanan</h2>
+          <nav aria-label="Bagian tentang saya">
+            <ul class="chapter-list">
+              <li v-for="chapter in chapters" :key="chapter.id" :class="{ reading: activeChapter === chapter.id }">
+                <button type="button" :aria-current="activeChapter === chapter.id ? 'location' : undefined" @click="scrollTo(chapter.id)">
+                  <span class="chapter-num">{{ chapter.num }}</span><span>{{ chapter.title }}</span>
+                </button>
+              </li>
+            </ul>
+          </nav>
+          <hr class="divider" />
+          <button type="button" class="btn-scroll" :class="{ active: isScrolling }" :aria-pressed="isScrolling" @click="toggleAutoScroll">
+            <span class="scroll-icon" aria-hidden="true">{{ isScrolling ? '❚❚' : '▶' }}</span>
             {{ isScrolling ? 'Jeda' : 'Scroll otomatis' }}
           </button>
-
           <div class="speed-control">
-            <label for="speed">Kecepatan <span>{{ scrollSpeed }}</span></label>
-            <input id="speed" type="range" v-model="scrollSpeed" min="1" max="10" />
+            <label for="about-speed">Kecepatan <span>{{ scrollSpeed }}</span></label>
+            <input id="about-speed" v-model.number="scrollSpeed" type="range" min="1" max="10" />
           </div>
-
-          <hr class="divider" />
-
-          <ul class="chapter-list">
-            <li
-              v-for="chapter in chapters"
-              :key="chapter.id"
-              :class="{ reading: activeChapter === chapter.id }"
-              @click="scrollTo(chapter.id)"
-            >
-              <span class="chapter-num">{{ chapter.num }}</span>
-              <span>{{ chapter.title }}</span>
-            </li>
-          </ul>
-
-          <p class="side-note">Pilih bab untuk langsung berpindah ke bagian yang ingin dibaca.</p>
         </div>
       </aside>
 
-      <section class="content">
-        <article id="bab1" class="section" v-reveal>
-          <div class="section-head">
-            <span class="chapter-no">01</span>
-            <div>
-              <h2>Pendahuluan</h2>
-              <p class="section-sub">Latar belakang, tujuan, dan manfaat PKL.</p>
-            </div>
-          </div>
-
+      <section class="content" aria-label="Perjalanan pribadi">
+        <article id="cerita" class="section" v-reveal>
+          <div class="section-head"><span class="chapter-no">01</span><div><h2>Di balik nama Wira</h2><p class="section-sub">Perkenalan dan cerita singkat.</p></div></div>
           <div class="prose">
-            <h3>1.1 Latar Belakang</h3>
-            <p>
-              Laporan ini disusun sebagai kenangan di portofolio dan pelaksanaan Praktik Kerja
-              Lapangan (PKL) sekaligus menyimpan dokumentasi untuk kelulusan pada Kompetensi
-              Keahlian RPL di SMK YS.
-              PKL menjadi jembatan antara pembelajaran di sekolah dan kebutuhan nyata
-              dunia kerja, terutama di industri teknologi yang bergerak sangat cepat.
-            </p>
-            <p>
-              Melalui PKL, Wira tidak hanya dituntut menguasai teknis pemrograman,
-              tetapi juga belajar berkomunikasi, bekerja dalam tim, mengelola waktu,
-              dan beradaptasi dengan budaya kerja profesional.
-            </p>
-
-            <h3>1.2 Tujuan PKL</h3>
-            <ul class="point-list">
-              <li>Mengenalkan Wira pada lingkup kerja nyata di industri pendidikan.</li>
-              <li>Melatih keterampilan teknis dan non-teknis yang relevan dengan jurusan.</li>
-              <li>Mempersiapkan mental serta kesiapan Wira setelah lulus sekolah.</li>
-              <li>Menumbuhkan sikap disiplin, tanggung jawab, dan kemandirian.</li>
-            </ul>
-
-            <div class="two-col">
-              <div class="mini-card">
-                <h4>Manfaat untuk Siswa</h4>
-                <p>
-                  Mendapat pengalaman langsung, membangun portofolio, dan memahami
-                  standar kerja industri sebelum benar-benar masuk dunia profesional.
-                </p>
-              </div>
-              <div class="mini-card">
-                <h4>Manfaat untuk Sekolah</h4>
-                <p>
-                  Menjadi sarana evaluasi kurikulum agar kompetensi yang diajarkan
-                  tetap selaras dengan kebutuhan industri.
-                </p>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <article id="bab2" class="section" v-reveal>
-          <div class="section-head">
-            <span class="chapter-no">02</span>
-            <div>
-              <h2>Profil Perusahaan</h2>
-              <p class="section-sub">Mengenal PT Cerebrum Edukanesia Nusantara.</p>
-            </div>
-          </div>
-
-          <div class="prose">
-            <h3>2.1 Identitas Perusahaan</h3>
+            <p>Saya Pramudya Wira Andhara, seorang siswa Pengembangan Perangkat Lunak dan Gim (PPLG) di SMK Yadika Soreang. Perjalanan saya dalam dunia teknologi berangkat dari proses belajar di sekolah, kemudian berkembang melalui pengalaman praktik dan pengembangan portofolio pribadi.</p>
+            <p>Saya ingin menjadikan website ini sebagai ruang untuk menyimpan jejak perjalanan tersebut. Bukan hanya tentang hasil akhir, tetapi juga tentang apa yang saya pelajari, kesulitan yang saya hadapi, dan hal-hal yang ingin saya kembangkan selanjutnya.</p>
             <div class="identity-grid">
-              <div v-for="fact in companyFacts" :key="fact.label" class="identity-item">
-                <span class="identity-label">{{ fact.label }}</span>
-                <span class="identity-value">{{ fact.value }}</span>
-              </div>
-            </div>
-
-            <h3>2.2 Sejarah Singkat</h3>
-            <p>
-              PT Cerebrum Edukanesia Nusantara berdiri sejak tahun 2018 dengan semangat
-              memperluas akses pendidikan berkualitas bagi masyarakat Indonesia.
-              Berawal dari platform bimbingan belajar online, Cerebrum tumbuh menjadi
-              ekosistem pendidikan digital yang menaungi berbagai platform persiapan
-              seleksi, seperti UTBK, CPNS, PPPK, BUMN, sekolah kedinasan, TNI-Polri,
-              TOEFL, beasiswa, hingga TPA.
-            </p>
-            <p>
-              Selama lebih dari delapan tahun, perusahaan terus mengembangkan produk,
-              memperkuat tim, serta berkolaborasi bersama tutor, mentor, dan kontributor
-              digital untuk menghadirkan pengalaman belajar yang lebih mudah diakses.
-            </p>
-
-            <div class="stat-strip">
-              <div class="stat-item">
-                <strong>2018</strong>
-                <span>Tahun Berdiri</span>
-              </div>
-              <div class="stat-item">
-                <strong>8+</strong>
-                <span>Tahun Pengalaman</span>
-              </div>
-              <div class="stat-item">
-                <strong>10+</strong>
-                <span>Platform Digital</span>
-              </div>
-              <div class="stat-item">
-                <strong>50 – 200</strong>
-                <span>Karyawan</span>
-              </div>
-            </div>
-
-            <h3>2.3 Visi dan Misi</h3>
-            <div class="two-col">
-              <div class="mini-card accent-card">
-                <h4>Visi</h4>
-                <p>
-                  Menjadi ekosistem pendidikan digital yang adaptif, relevan, dan
-                  berdampak bagi masyarakat Indonesia.
-                </p>
-              </div>
-              <div class="mini-card">
-                <h4>Misi</h4>
-                <ul class="point-list compact">
-                  <li>Memperluas akses belajar berkualitas.</li>
-                  <li>Mengembangkan teknologi pembelajaran yang inovatif.</li>
-                  <li>Mendukung siswa, guru, dan orang tua dalam proses belajar.</li>
-                </ul>
-              </div>
-            </div>
-
-            <h3>2.4 Produk dan Platform</h3>
-            <p>
-              Ekosistem Cerebrum menghadirkan berbagai platform pembelajaran digital
-              yang dilengkapi materi, latihan soal, tryout, pembahasan, live class,
-              serta evaluasi progres belajar.
-            </p>
-            <div class="product-chips">
-              <span v-for="product in products" :key="product" class="product-chip">
-                {{ product }}
-              </span>
-            </div>
-
-            <h3>2.5 Budaya Kerja</h3>
-            <div class="culture-grid">
-              <div v-for="culture in cultures" :key="culture.title" class="culture-item">
-                <div>
-                  <h4>{{ culture.title }}</h4>
-                  <p>{{ culture.text }}</p>
-                </div>
-              </div>
+              <div v-for="fact in facts" :key="fact.label" class="identity-item"><span class="identity-label">{{ fact.label }}</span><strong class="identity-value">{{ fact.value }}</strong></div>
             </div>
           </div>
         </article>
 
-        <article id="bab3" class="section" v-reveal>
-          <div class="section-head">
-            <span class="chapter-no">03</span>
-            <div>
-              <h2>Pembahasan</h2>
-              <p class="section-sub">Kegiatan, teknologi, kendala, dan hasil PKL.</p>
-            </div>
-          </div>
-
+        <article id="perjalanan" class="section" v-reveal>
+          <div class="section-head"><span class="chapter-no">02</span><div><h2>Jejak perjalanan</h2><p class="section-sub">Dari pendidikan dasar menuju pengalaman kerja.</p></div></div>
           <div class="prose">
-            <h3>3.1 Gambaran Kegiatan PKL</h3>
-            <p>
-              Selama PKL, saya ditempatkan pada lingkungan kerja yang berfokus pada
-              pengembangan produk digital. Kegiatan dimulai dari adaptasi budaya kerja,
-              memahami produk dan alur kerja tim, kemudian berlanjut pada pengerjaan
-              tugas-tugas pengembangan web sesuai arahan pembimbing lapangan.
-            </p>
-
             <div class="timeline">
-              <div v-for="(step, index) in timeline" :key="step.title" class="timeline-item">
-                <span class="timeline-dot">{{ String(index + 1).padStart(2, '0') }}</span>
-                <div class="timeline-body">
-                  <h4>{{ step.title }}</h4>
-                  <p>{{ step.text }}</p>
-                </div>
+              <div v-for="step in journey" :key="step.title" class="timeline-item">
+                <span class="timeline-dot">{{ step.label }}</span>
+                <div class="timeline-body"><h3>{{ step.title }}</h3><p>{{ step.text }}</p></div>
               </div>
             </div>
-
-            <h3>3.2 Teknologi yang Digunakan</h3>
-            <p>
-              Beberapa teknologi yang dipelajari dan digunakan selama proses PKL
-              antara lain:
-            </p>
-            <div class="tech-grid">
-              <div v-for="tech in technologies" :key="tech.name" class="tech-item">
-                <span class="tech-dot"></span>
-                <div>
-                  <strong>{{ tech.name }}</strong>
-                  <span>{{ tech.role }}</span>
-                </div>
-              </div>
-            </div>
-
-            <h3>3.3 Kendala dan Solusi</h3>
-            <div class="two-col">
-              <div class="mini-card">
-                <h4>Kendala</h4>
-                <ul class="point-list compact">
-                  <li>Adaptasi dengan alur kerja dan standar kode tim.</li>
-                  <li>Menyesuaikan diri dengan tenggat pekerjaan.</li>
-                  <li>Menemukan penyebab bug pada integrasi data.</li>
-                </ul>
-              </div>
-              <div class="mini-card accent-card">
-                <h4>Solusi</h4>
-                <ul class="point-list compact">
-                  <li>Bertanya dan berdiskusi aktif dengan pembimbing.</li>
-                  <li>Mencatat prioritas pekerjaan secara terstruktur.</li>
-                  <li>Membaca dokumentasi dan melakukan pengujian bertahap.</li>
-                </ul>
-              </div>
-            </div>
-
-            <h3>3.4 Hasil yang Dicapai</h3>
-            <ul class="point-list">
-              <li>Memahami alur kerja pengembangan produk digital di industri.</li>
-              <li>Mampu membangun antarmuka web yang responsif dan interaktif.</li>
-              <li>Terbiasa menggunakan Git dan kolaborasi kode dalam tim.</li>
-              <li>Memiliki portofolio serta pengalaman kerja nyata.</li>
-            </ul>
+            <router-link class="btn btn-outline" to="/school">Lihat riwayat pendidikan <span aria-hidden="true">↗</span></router-link>
           </div>
         </article>
 
-        <article id="bab4" class="section" v-reveal>
-          <div class="section-head">
-            <span class="chapter-no">04</span>
-            <div>
-              <h2>Penutup</h2>
-              <p class="section-sub">Kesimpulan dan saran.</p>
+        <article id="kemampuan" class="section" v-reveal>
+          <div class="section-head"><span class="chapter-no">03</span><div><h2>Kemampuan &amp; keterampilan</h2><p class="section-sub">Teknologi yang dipelajari dan kemampuan yang dikembangkan.</p></div></div>
+          <div class="prose">
+            <h3>Technical skills</h3>
+            <p>Fokus pembelajaran saya berada pada pengembangan web, mulai dari struktur halaman hingga logika aplikasi, desain antarmuka dan pengelolaan kode.</p>
+            <div class="tech-grid">
+              <div v-for="tech in technologies" :key="tech.name" class="tech-item"><span class="tech-dot" aria-hidden="true"></span><div><strong>{{ tech.name }}</strong><span>{{ tech.role }}</span></div></div>
+            </div>
+            <h3>Soft skills</h3>
+            <div class="culture-grid">
+              <div v-for="skill in softSkills" :key="skill.title" class="culture-item"><h4>{{ skill.title }}</h4><p>{{ skill.text }}</p></div>
             </div>
           </div>
+        </article>
 
+        <article id="pengalaman" class="section" v-reveal>
+          <div class="section-head"><span class="chapter-no">04</span><div><h2>Belajar melalui pengalaman</h2><p class="section-sub">Menghubungkan pengetahuan dengan praktik.</p></div></div>
           <div class="prose">
-            <h3>4.1 Kesimpulan</h3>
-            <p>
-              Praktik Kerja Lapangan di PT Cerebrum Edukanesia Nusantara memberikan
-              pengalaman berharga dalam memahami dunia kerja, khususnya industri
-              teknologi pendidikan. Selain meningkatkan kemampuan teknis, PKL juga
-              melatih kedisiplinan, komunikasi, dan tanggung jawab.
-            </p>
-
-            <h3>4.2 Saran</h3>
-            <ul class="point-list">
-              <li>Untuk sekolah: terus jalin kerja sama dengan industri teknologi.</li>
-              <li>Untuk siswa: manfaatkan PKL untuk membangun portofolio nyata.</li>
-              <li>Untuk perusahaan: pertahankan pembimbingan yang suportif bagi peserta PKL.</li>
-            </ul>
-
-            <div class="closing-card">
-              <p>
-                Terima kasih kepada PT Cerebrum Edukanesia Nusantara, pembimbing,
-                guru, dan semua pihak yang telah mendukung pelaksanaan PKL ini.
-              </p>
+            <h3>Praktik Kerja Lapangan</h3>
+            <p>Pengalaman PKL di PT Cerebrum Edukanesia Nusantara menjadi salah satu bagian dari perjalanan saya mengenal dunia kerja teknologi. Di lingkungan ini, saya belajar memahami alur kerja pengembangan produk digital, beradaptasi dengan standar kerja tim, serta mengembangkan dan menguji antarmuka web.</p>
+            <p>Proses tersebut juga mengajarkan pentingnya komunikasi dengan pembimbing, pengelolaan prioritas, membaca dokumentasi, dan mencari solusi ketika menemukan kendala teknis.</p>
+            <div class="two-col">
+              <div class="mini-card"><h4>Pengembangan web</h4><p>Mempelajari pembuatan komponen, tampilan responsif, integrasi data, dan pengujian bertahap.</p></div>
+              <div class="mini-card"><h4>Pengalaman profesional</h4><p>Melatih kedisiplinan, kerja sama, tanggung jawab, serta kemampuan menerima masukan.</p></div>
             </div>
+          </div>
+        </article>
+
+        <article id="portofolio" class="section" v-reveal>
+          <div class="section-head"><span class="chapter-no">05</span><div><h2>SWAN &amp; ruang berkarya</h2><p class="section-sub">Sebuah arsip pribadi yang terus berkembang.</p></div></div>
+          <div class="prose">
+            <p>SWAN adalah website portofolio pribadi yang menjadi tempat saya merangkum identitas, pendidikan, pengalaman, dan dokumentasi perjalanan. Website ini juga menjadi ruang untuk mengeksplorasi desain antarmuka dan pengembangan web.</p>
+            <div class="two-col about-links">
+              <router-link to="/jurnal" class="mini-card"><h4>Dokumentasi Portofolio ↗</h4><p>Arsip foto, kegiatan, dan cerita di balik setiap momen.</p></router-link>
+              <router-link to="/library" class="mini-card"><h4>Library ↗</h4><p>Ruang koleksi buku, film, komik, dan musik untuk menyimpan inspirasi.</p></router-link>
+            </div>
+          </div>
+        </article>
+
+        <article id="arah" class="section" v-reveal>
+          <div class="section-head"><span class="chapter-no">06</span><div><h2>Langkah selanjutnya</h2><p class="section-sub">Arah pengembangan diri.</p></div></div>
+          <div class="prose">
+            <p>Perjalanan ini belum selesai. Saya ingin terus memperdalam keterampilan di bidang pengembangan perangkat lunak, membangun karya yang dapat digunakan, dan mendokumentasikan pengalaman secara jujur agar setiap proses belajar dapat menjadi bekal untuk langkah berikutnya.</p>
+            <div class="closing-card"><p>Portofolio ini bukan sekadar catatan tentang apa yang telah saya capai, melainkan ruang untuk melihat bagaimana saya terus belajar dan bertumbuh.</p></div>
+            <router-link class="btn btn-outline about-contact" to="/contact">Terhubung dengan saya <span aria-hidden="true">↗</span></router-link>
           </div>
         </article>
       </section>
@@ -311,158 +121,111 @@
 <script setup>
 import { ref, onMounted, onUnmounted } from 'vue'
 
+// Edit narasi di template dan daftar berikut ketika ada pengalaman atau skill baru.
+const chapters = [
+  { id: 'cerita', num: '01', title: 'Di balik nama' },
+  { id: 'perjalanan', num: '02', title: 'Jejak perjalanan' },
+  { id: 'kemampuan', num: '03', title: 'Keterampilan' },
+  { id: 'pengalaman', num: '04', title: 'Pengalaman' },
+  { id: 'portofolio', num: '05', title: 'Ruang berkarya' },
+  { id: 'arah', num: '06', title: 'Langkah selanjutnya' },
+]
+const facts = [
+  { label: 'Nama lengkap', value: 'Pramudya Wira Andhara' },
+  { label: 'Pendidikan', value: 'SMK Yadika Soreang' },
+  { label: 'Bidang keahlian', value: 'Rekayasa Perangkat Lunak / PPLG' },
+  { label: 'Fokus pembelajaran', value: 'Pengembangan web' },
+]
+const journey = [
+  { label: 'SD', title: 'SDN 2 Soreang', text: 'Awal perjalanan pendidikan dan pembentukan dasar pengetahuan.' },
+  { label: 'SMP', title: 'SMPN 1 Cangkuang', text: 'Melanjutkan pendidikan dan mempersiapkan diri menuju jenjang berikutnya.' },
+  { label: 'SMK', title: 'SMK Yadika Soreang', text: 'Menempuh pendidikan kejuruan PPLG dan mempelajari pengembangan perangkat lunak.' },
+  { label: 'PKL', title: 'Pengalaman dunia kerja', text: 'Mengenal lingkungan profesional melalui PKL di PT Cerebrum Edukanesia Nusantara.' },
+  { label: 'NOW', title: 'SWAN — Portofolio pribadi', text: 'Menyusun ruang digital untuk menyimpan perjalanan belajar, karya, dan dokumentasi.' },
+]
+const technologies = [
+  { name: 'HTML', role: 'Struktur halaman web' }, { name: 'CSS', role: 'Styling, layout, dan animasi' },
+  { name: 'JavaScript', role: 'Logika dan interaksi halaman' }, { name: 'Vue.js', role: 'Komponen antarmuka web' },
+  { name: 'PHP', role: 'Dasar logika server' }, { name: 'Laravel', role: 'Framework backend' },
+  { name: 'Git', role: 'Pengelolaan versi kode' }, { name: 'Figma', role: 'Desain antarmuka' },
+]
+const softSkills = [
+  { title: 'Komunikasi', text: 'Belajar menyampaikan pertanyaan, ide, dan hasil pekerjaan secara jelas.' },
+  { title: 'Kolaborasi', text: 'Belajar bekerja sama serta menerima arahan dan masukan.' },
+  { title: 'Pemecahan masalah', text: 'Mencari penyebab kendala melalui dokumentasi dan pengujian bertahap.' },
+  { title: 'Manajemen waktu', text: 'Mengatur prioritas dan membangun kebiasaan kerja yang bertanggung jawab.' },
+]
 const scrollSpeed = ref(2)
 const isScrolling = ref(false)
-const activeChapter = ref('bab1')
-const isComponentActive = ref(true)
+const activeChapter = ref(chapters[0].id)
 let scrollInterval = null
-
-const chapters = [
-  { id: 'bab1', num: '01', title: 'Pendahuluan' },
-  { id: 'bab2', num: '02', title: 'Profil Perusahaan' },
-  { id: 'bab3', num: '03', title: 'Pembahasan' },
-  { id: 'bab4', num: '04', title: 'Penutup' },
-]
-
-const companyFacts = [
-  { label: 'Nama Perusahaan', value: 'PT Cerebrum Edukanesia Nusantara' },
-  { label: 'Bidang Usaha', value: 'Teknologi Pendidikan / Bimbel Online' },
-  { label: 'Tahun Berdiri', value: '2018' },
-  { label: 'Pendiri', value: 'Bang Alif Towew & Bang Aditya' },
-  { label: 'Kantor Pusat', value: 'Margahurip, Banjaran, Kab. Bandung, Jawa Barat 40377' },
-  { label: 'Jumlah Karyawan', value: '50 – 200 orang' },
-  { label: 'Website', value: 'cerebrumcorp.id · cerebrum.id' },
-  { label: 'Instagram', value: '@allaboutcere' },
-  { label: 'Email', value: 'office@cerebrum.id' },
-]
-
-const products = [
-  'Cerebrum',
-  'JadiASN',
-  'JadiBUMN',
-  'JadiSEKDIN',
-  'JadiPOLISI',
-  'JadiPRAJURIT',
-  'JagoTPA',
-  'TOEFL Academy',
-  'JadiBEASISWA',
-  'JadiPPPK',
-  'JadiPCPM',
-]
-
-const cultures = [
-  {
-    title: 'Belajar dan Berkembang',
-    text: 'Tim didorong meningkatkan skill melalui pelatihan, diskusi, dan evaluasi.',
-  },
-  {
-    title: 'Kolaborasi Tim yang Solid',
-    text: 'Budaya kerja terbuka, suportif, dan saling membantu.',
-  },
-  {
-    title: 'Sehat, Aktif, dan Seimbang',
-    text: 'Aktivitas gym, mini soccer, dan voli untuk menjaga energi tim.',
-  },
-  {
-    title: 'Ruang Ide dan Inovasi',
-    text: 'Setiap tim diberi ruang mencoba pendekatan baru untuk produk.',
-  },
-]
-
-const timeline = [
-  {
-    title: 'Orientasi dan Adaptasi',
-    text: 'Mengenal lingkungan kerja, aturan, tools, serta alur komunikasi tim.',
-  },
-  {
-    title: 'Mempelajari Produk dan Stack',
-    text: 'Memahami produk Cerebrum dan teknologi yang digunakan untuk pengembangan.',
-  },
-  {
-    title: 'Pengembangan Antarmuka',
-    text: 'Mengerjakan komponen dan halaman web yang responsif serta interaktif.',
-  },
-  {
-    title: 'Integrasi dan Pengujian',
-    text: 'Menghubungkan tampilan dengan data serta memastikan fitur berjalan baik.',
-  },
-  {
-    title: 'Evaluasi dan Dokumentasi',
-    text: 'Mereview hasil pekerjaan bersama pembimbing dan menyusun dokumentasi.',
-  },
-]
-
-const technologies = [
-  { name: 'HTML', role: 'Struktur halaman', color: '#e34c26' },
-  { name: 'CSS', role: 'Styling dan animasi', color: '#264de4' },
-  { name: 'JavaScript', role: 'Interaksi halaman', color: '#f7df1e' },
-  { name: 'Vue.js', role: 'Framework antarmuka', color: '#42b883' },
-  { name: 'Laravel', role: 'Backend framework', color: '#bd34fe' },
-  { name: 'PHP', role: 'Logika server', color: '#8892bf' },
-  { name: 'Git', role: 'Version control', color: '#f05032' },
-  { name: 'Figma', role: 'Desain antarmuka', color: '#a259ff' },
-]
-
+const stopAutoScroll = () => {
+  if (scrollInterval !== null) window.clearInterval(scrollInterval)
+  scrollInterval = null
+  isScrolling.value = false
+}
 const updateProgress = () => {
-  if (!isComponentActive.value) return
-
-  const sections = chapters
-    .map((chapter) => document.getElementById(chapter.id))
-    .filter(Boolean)
-
   let current = chapters[0].id
-
-  sections.forEach((section) => {
-    if (section.getBoundingClientRect().top <= 180) {
-      current = section.id
-    }
-  })
-
+  for (const chapter of chapters) {
+    const section = document.getElementById(chapter.id)
+    if (section && section.getBoundingClientRect().top <= 180) current = chapter.id
+  }
   activeChapter.value = current
 }
-
 const scrollTo = (id) => {
+  stopAutoScroll()
   const element = document.getElementById(id)
-  if (element) {
-    if (isScrolling.value) toggleAutoScroll()
-    element.classList.add('is-visible')
-    const y = element.getBoundingClientRect().top + window.scrollY - 140
-    window.scrollTo({ top: y, behavior: 'smooth' })
-  }
+  if (!element) return
+  element.classList.add('is-visible')
+  activeChapter.value = id
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  element.scrollIntoView({ behavior: reduced ? 'instant' : 'smooth', block: 'start' })
 }
-
 const toggleAutoScroll = () => {
-  if (isScrolling.value) {
-    if (scrollInterval) clearInterval(scrollInterval)
-    isScrolling.value = false
-    return
-  }
-
+  if (isScrolling.value) { stopAutoScroll(); return }
   isScrolling.value = true
-  scrollInterval = setInterval(() => {
-    if (!isComponentActive.value) {
-      if (scrollInterval) clearInterval(scrollInterval)
-      return
-    }
-
+  scrollInterval = window.setInterval(() => {
     window.scrollBy({ top: Number(scrollSpeed.value), behavior: 'instant' })
-
-    if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 10) {
-      if (scrollInterval) clearInterval(scrollInterval)
-      isScrolling.value = false
-    }
-  }, 50)
+    if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) stopAutoScroll()
+  }, 40)
 }
-
+const onKey = (event) => { if (event.key === 'Escape') stopAutoScroll() }
 onMounted(() => {
-  isComponentActive.value = true
   window.addEventListener('scroll', updateProgress, { passive: true })
+  window.addEventListener('wheel', stopAutoScroll, { passive: true })
+  window.addEventListener('touchstart', stopAutoScroll, { passive: true })
+  window.addEventListener('keydown', onKey)
   updateProgress()
 })
-
 onUnmounted(() => {
-  isComponentActive.value = false
-  if (scrollInterval) clearInterval(scrollInterval)
+  stopAutoScroll()
   window.removeEventListener('scroll', updateProgress)
+  window.removeEventListener('wheel', stopAutoScroll)
+  window.removeEventListener('touchstart', stopAutoScroll)
+  window.removeEventListener('keydown', onKey)
 })
 </script>
+
+<style scoped>
+.about-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(160px, 240px); gap: clamp(24px, 5vw, 64px); align-items: center; }
+.about-hero h1 { font-family: var(--font-display); font-size: clamp(3.2rem, 7vw, 6rem); line-height: 1; margin: 0; }
+.about-hero .about-subtitle { font-family: var(--font-display); font-size: clamp(1.5rem, 3vw, 2.4rem); color: var(--leather); }
+.about-portrait { position: relative; margin: 0; overflow: hidden; border-radius: 18px; background: var(--ink); aspect-ratio: 4 / 5; }
+.about-portrait img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .55s var(--ease); }
+.about-portrait:hover img { transform: scale(1.035); }
+.about-glass { position: absolute; inset: auto 12px 12px; padding: 12px; border-radius: 14px; text-align: center; color: var(--paper); text-shadow: 0 1px 4px var(--ink); font-family: var(--font-display); letter-spacing: .15em; }
+.about-glass small { display: block; font: .7rem var(--font-body); letter-spacing: .05em; }
+.sidebar-title { font-size: 1.2rem; }
+.chapter-list li { padding: 0; }
+.chapter-list button { display: flex; gap: 10px; width: 100%; min-height: 42px; align-items: center; padding: 8px 10px; background: transparent; border: 0; border-radius: inherit; font: inherit; color: inherit; cursor: pointer; text-align: left; }
+.chapter-list li.reading .chapter-num { color: var(--paper); }
+.chapter-list button:focus-visible { outline: 2px solid var(--leather); outline-offset: 3px; }
+.content { min-width: 0; }
+.timeline-body h3 { margin: 0 0 5px; font-size: 1.25rem; }
+.timeline-dot { font-size: .72rem; }
+.about-links .mini-card { display: block; text-decoration: none; color: var(--ink); }
+.about-contact { margin-top: 24px; }
+.section { scroll-margin-top: calc(var(--nav-h) + 38px); }
+@media (max-width: 640px) { .about-hero { grid-template-columns: 1fr; } .about-portrait { width: min(100%, 230px); } }
+@media (prefers-reduced-motion: reduce) { .about-portrait img { transition: none; } .about-portrait:hover img { transform: none; } }
+</style>
