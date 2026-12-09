@@ -1,5 +1,7 @@
 <script setup>
+import { useTimeTheme } from '../composables/useTimeTheme.js';
 import { site, safeUrl } from '../lib/site.js';
+const { edition } = useTimeTheme();
 </script>
 <template>
   <section class="home">
@@ -10,7 +12,7 @@ import { site, safeUrl } from '../lib/site.js';
       <div class="hero-content">
         <span class="eyebrow light">
           <i class="status-dot"></i>
-          MY LITTLE CORNER
+          {{ edition.greeting }} · {{ edition.label }}
         </span>
         <h1>
           Hi, I'm
@@ -20,7 +22,7 @@ import { site, safeUrl } from '../lib/site.js';
         <p>{{ site.profile.tagline }}</p>
         <RouterLink class="pill light-pill" to="/about">Kenalan yuk ↗</RouterLink>
       </div>
-      <span class="hero-index">SWAN / 04</span>
+      <span class="hero-index">SWAN / 05</span>
     </div>
     <!-- BENTO: kartu profil, foto terbaru, koleksi, dan mood -->
     <div class="bento">
@@ -64,6 +66,11 @@ import { site, safeUrl } from '../lib/site.js';
         <h2>{{ site.profile.mood }}</h2>
         <span>hari ini.</span>
       </div>
+    </div>
+    <!-- KARTU BARU: dua pintu masuk ke kamar dan radio. -->
+    <div class="home-doors">
+      <RouterLink class="glass tile room-door" to="/room"><span aria-hidden="true">⌂</span><small>05 / MY ROOM</small><h2>Come in.</h2><b class="tile-arrow">↗</b></RouterLink>
+      <RouterLink class="glass tile radio-door" to="/fm"><span aria-hidden="true">♪</span><small>06 / SWAN FM</small><h2>On air.</h2><b class="tile-arrow">↗</b></RouterLink>
     </div>
   </section>
 </template>

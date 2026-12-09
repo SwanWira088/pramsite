@@ -1,4 +1,4 @@
-# SWAN — Personal Space / 4.0
+# SWAN — Living Room / 5.0
 
 Personal website buat naruh foto, hal-hal yang disuka, musik, dan sedikit cerita. Bukan web CV. Nama, lokasi, foto ilustrasi, koleksi, dan audio bawaan semuanya contoh.
 
@@ -112,3 +112,12 @@ SWAN-personal/
 - Build Vite produksi penuh dan pengujian browser interaktif belum terverifikasi di lingkungan pembuat ZIP: instalasi paket native Linux/akses registry dan navigasi browser dibatasi. Jalankan langkah 1 pada laptopmu.
 - Login, RLS, upload, sinkronisasi, deploy Vercel, dan instalasi PWA di perangkat fisik harus diuji setelah akun dan proyekmu dikonfigurasi.
 - Source ini adalah hasil rombak terpisah, bukan salinan repo lama. Foto profil dan jurnal asli, dokumen Word, identitas, Git history, node_modules, serta isi kegiatan lama tidak disertakan.
+
+## 8. V5 — Living Room
+
+- Tema otomatis mengikuti jam perangkat pengunjung, bukan WIB tetap: 05–11 Morning, 11–16 Daylight, 16–19 Golden hour, 19–05 Midnight. Pilihan manual disimpan di browser; pilih Auto untuk kembali otomatis. Edit `src/composables/useTimeTheme.js` dan `src/styles/living.css` untuk mengatur jam/warna.
+- Angsa di kiri bawah bisa disapa, tidur di Midnight, pakai headphone saat musik diputar. Edit `src/components/SwanMascot.vue`.
+- `/room`: klik benda di kamar untuk membuka Library, Journal, SWAN FM, About, atau Private. Ilustrasi SVG dan koordinat hotspot ada di `src/views/MyRoom.vue`. Ini ilustrasi 2D interaktif, bukan engine 3D. Private tetap mengikuti autentikasi lama.
+- `/fm`: radio dan mini player memakai satu audio yang tetap hidup saat pindah halaman. Tambahkan lagu lewat Studio → Musik; gunakan file audio yang boleh kamu publikasikan. Radio adalah playlist personal, bukan siaran FM/live. Meter animasi bersifat dekoratif. Volume dapat dibatasi oleh browser mobile.
+- Tidak ada perubahan schema Supabase, data default, bucket, atau environment variable. Tidak perlu mengulang konfigurasi Supabase.
+- Untuk upgrade repo yang sudah aktif, pakai ZIP upgrade berisi hanya file yang berubah, atau patch Git. Jangan timpa data/aset yang sudah kamu edit.

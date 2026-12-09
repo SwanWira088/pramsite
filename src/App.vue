@@ -1,11 +1,15 @@
 <script setup>
-import { onMounted, watch } from 'vue';
+import { onMounted, onUnmounted, watch } from 'vue';
 import { useRoute } from 'vue-router';
 import SiteNav from './components/SiteNav.vue';
 import MusicPlayer from './components/MusicPlayer.vue';
+import SwanMascot from './components/SwanMascot.vue';
+import { startTimeTheme } from './composables/useTimeTheme.js';
 import { site, initSite, cloudError } from './lib/site.js';
 const route = useRoute();
-onMounted(initSite);
+let stopTheme;
+onMounted(() => { stopTheme = startTimeTheme(); initSite(); });
+onUnmounted(() => stopTheme?.());
 watch(() => route.meta.title, title => {
   document.title = title === 'Home' ? 'SWAN' : `${title} — SWAN`;
 }, {
@@ -34,4 +38,5 @@ watch(() => route.meta.title, title => {
   </main>
   <!-- MUSIC PLAYER: tetap hidup ketika pindah halaman -->
   <MusicPlayer />
+  <SwanMascot />
 </template>

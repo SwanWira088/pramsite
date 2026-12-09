@@ -1,5 +1,7 @@
 import { createRouter, createWebHistory } from 'vue-router';
 import Home from './views/Home.vue';
+import MyRoom from './views/MyRoom.vue';
+import SwanFM from './views/SwanFM.vue';
 import About from './views/About.vue';
 import Journal from './views/Journal.vue';
 import Library from './views/Library.vue';
@@ -17,7 +19,7 @@ export const navigation = [{
 }, {
   to: '/library',
   label: 'Library'
-}];
+}, { to: '/room', label: 'Room' }, { to: '/fm', label: 'FM' }];
 export default createRouter({
   history: createWebHistory(),
   routes: [{
@@ -44,6 +46,9 @@ export default createRouter({
     meta: {
       title: 'Library'
     }
+  }, {
+    path: '/room', component: MyRoom, meta: { title: 'My Room' }
+  }, { path: '/fm', component: SwanFM, meta: { title: 'SWAN FM' }
   }, {
     path: '/studio',
     component: Studio,

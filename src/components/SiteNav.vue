@@ -1,5 +1,6 @@
 <script setup>
 import { ref, onMounted, onUnmounted } from 'vue';
+import ThemePicker from './ThemePicker.vue';
 import { navigation } from '../router.js';
 const installEvent = ref(null);
 const installed = ref(false);
@@ -40,6 +41,8 @@ onUnmounted(() => {
     <nav aria-label="Menu utama">
       <RouterLink v-for="item in navigation" :key="item.to" :to="item.to">{{ item.label }}</RouterLink>
     </nav>
+    <div class="nav-tools">
+    <ThemePicker />
     <button
       v-if="!installed"
       class="icon-button install"
@@ -50,5 +53,6 @@ onUnmounted(() => {
       ↓
       <span>Install</span>
     </button>
+    </div>
   </header>
 </template>
