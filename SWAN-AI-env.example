@@ -1,0 +1,9 @@
+# SERVER ONLY — jangan awali dengan VITE_, jangan commit file .env.local
+SWAN_AI_ENABLED=false
+OPENAI_API_KEY=
+SWAN_AI_MODEL=gpt-4.1-mini
+SWAN_SUPABASE_URL=
+# Legacy service_role JWT (bukan anon key), hanya untuk server.
+SWAN_SUPABASE_SERVER_KEY=
+SWAN_DAILY_LIMIT=100
+SWAN_MINUTE_LIMIT=5

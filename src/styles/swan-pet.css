@@ -1,0 +1,78 @@
+/* POSISI: maskot global di atas halaman, di bawah mini player dan dialog modal. */
+.swan-pet{--pet-size:84px;position:fixed;top:0;left:0;width:var(--pet-size);height:var(--pet-size);z-index:24;transform:translate3d(var(--pet-x),var(--pet-y),0);pointer-events:none;isolation:isolate}
+.swan-pet.moving{transition:transform 1s cubic-bezier(.4,0,.3,1)}
+.swan-pet.dragging{transition:none;z-index:26}
+.swan-pet .pet-body{position:relative;display:block;width:100%;height:100%;border:0;background:transparent;padding:0;touch-action:none;user-select:none;-webkit-user-select:none;pointer-events:auto;cursor:grab;border-radius:50%;overflow:visible}
+.swan-pet.dragging .pet-body{cursor:grabbing}
+.swan-pet .pet-art{width:100%;height:100%;display:block;overflow:visible;filter:drop-shadow(0 3px 3px #101b3020);transform:scaleX(var(--pet-direction,1));pointer-events:none}
+.swan-pet .pet-character{transform-origin:54px 101px;animation:pet-breathe 3.4s ease-in-out infinite}
+.swan-pet .pet-wing{transform-origin:35px 70px}
+.swan-pet .pet-foot-one,.swan-pet .pet-foot-two{transform-origin:60px 88px}
+.swan-pet.moving .pet-character{animation:pet-waddle .27s ease-in-out infinite alternate}
+.swan-pet.moving .pet-foot-one{animation:pet-step .32s ease-in-out infinite alternate}
+.swan-pet.moving .pet-foot-two{animation:pet-step .32s ease-in-out infinite alternate-reverse}
+.swan-pet.dragging .pet-character{animation:none;transform:rotate(9deg) translateY(-4px)}
+.swan-pet.sleeping .pet-character{animation:pet-sleep 3.8s ease-in-out infinite;transform:rotate(-8deg)}
+.swan-pet.listening .pet-character{animation:pet-dance .65s ease-in-out infinite alternate}
+.swan-pet.listening .pet-wing,.swan-pet.happy .pet-wing{animation:pet-flap .45s ease-in-out infinite alternate}
+.swan-pet.happy .pet-character{animation:pet-hop .55s ease-in-out 3}
+.swan-pet.curious .pet-character{animation:pet-tilt 1.4s ease-in-out 2}
+.swan-pet.surprised .pet-character{animation:pet-hop .35s ease-out 2}
+.swan-pet.eating .pet-beak{animation:pet-nibble .23s ease-in-out infinite alternate;transform-origin:92px 26px}
+.swan-pet.grumpy .pet-character{animation:pet-tilt .7s ease-in-out 2}
+.swan-pet .pet-float{animation:pet-float 1.7s ease-in-out infinite;transform-origin:center}
+/* PETAK UMPET: sebagian kepala mengintip dari balik lapisan, masih ada tombol yang bisa ditemukan. */
+.swan-pet.hidden .pet-body{overflow:hidden;background:linear-gradient(0deg,var(--nav-surface,var(--paper)) 0 26%,transparent 27%);border-radius:18px}
+.swan-pet.hidden .pet-art{transform:translateY(38%) scaleX(var(--pet-direction,1));animation:pet-peek 2.6s ease-in-out infinite}
+.swan-pet.hidden .pet-character{animation:none}
+.swan-pet .pet-peek-label{position:absolute;left:50%;bottom:2px;transform:translateX(-50%);z-index:1;color:var(--ink);background:var(--nav-surface,var(--paper));border:1px solid var(--line);padding:1px 7px;border-radius:10px;font-size:10px;white-space:nowrap}
+/* MENU: panel hanya terbuka setelah klik; posisi menyesuaikan sisi layar. */
+.swan-pet .pet-panel,.swan-pet .pet-whisper{position:absolute;left:var(--pet-panel-offset,0px);top:calc(100% + 6px);width:min(270px,calc(100vw - 22px));border:1px solid var(--glass-edge,var(--line));border-radius:20px;background:var(--nav-surface,var(--paper));color:var(--ink);box-shadow:0 12px 35px #12182735;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+.swan-pet.panel-up .pet-panel,.swan-pet.panel-up .pet-whisper{top:auto;bottom:calc(100% + 6px)}
+.swan-pet.panel-right .pet-panel,.swan-pet.panel-right .pet-whisper{left:auto;right:0}
+.swan-pet .pet-panel{pointer-events:auto;padding:12px;max-height:var(--pet-panel-height,340px);overflow:auto;overscroll-behavior:contain;font-size:12px;scrollbar-width:thin}
+.swan-pet .pet-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.swan-pet .pet-head strong{font-family:var(--serif);font-size:20px;font-weight:500;display:block;line-height:1.1}
+.swan-pet .pet-head small,.swan-pet .pet-tip,.swan-pet .pet-chat small,.swan-pet .pet-destinations small{font:inherit;letter-spacing:0;text-transform:none;color:var(--muted);font-size:10px;display:block}
+.swan-pet .pet-close{width:30px;height:30px;border:0;background:transparent;font-size:22px;line-height:1}
+.swan-pet .pet-speech{margin:9px 0;color:var(--ink);min-height:1.5em;overflow-wrap:anywhere}
+.swan-pet .pet-actions{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.swan-pet .pet-actions button,.swan-pet .pet-chat-form button{background:var(--control,var(--glass));border:1px solid var(--line);border-radius:10px;padding:7px 5px;font-size:11px;min-height:34px;line-height:1.2;color:var(--ink)}
+.swan-pet .pet-actions button:hover,.swan-pet .pet-actions button[aria-pressed=true]{border-color:var(--ink)}
+.swan-pet .pet-whisper{width:max-content;max-width:168px;padding:7px 10px;font-size:11px;pointer-events:none;overflow-wrap:anywhere}
+.swan-pet .pet-destinations{border-top:1px solid var(--line);margin-top:9px;padding-top:7px}
+.swan-pet .pet-destinations>div{display:flex;flex-wrap:wrap;gap:4px 10px;margin:5px 0}
+.swan-pet .pet-destinations a{font-size:11px;text-decoration:underline;text-underline-offset:2px}
+.swan-pet .pet-tip{margin-top:7px}
+.swan-pet .pet-chat{margin-top:9px}
+.swan-pet .pet-chat-log{max-height:100px;overflow:auto;display:grid;gap:8px;margin-bottom:5px;overflow-wrap:anywhere}
+.swan-pet .pet-chat-log p{font-size:11px;color:var(--ink)}
+.swan-pet .pet-chat-log .pet-user-line{font-weight:600;color:var(--muted);text-align:right;margin-bottom:3px}
+.swan-pet .pet-chat-form{display:flex;gap:5px;margin-bottom:4px}
+.swan-pet .pet-chat-form input{min-width:0;width:100%;padding:7px;border-radius:9px;border:1px solid var(--line);background:var(--control,var(--glass));font-size:16px;color:var(--ink)}
+.swan-pet .pet-chat-form button{flex:0 0 32px}
+/* ANIMASI: gerakan ringan di transform, bukan animasi layout. */
+@keyframes pet-breathe{50%{transform:scale(1.02,.98) translateY(-1px)}}
+@keyframes pet-waddle{from{transform:rotate(-5deg) translateY(-1px)}to{transform:rotate(5deg) translateY(-5px)}}
+@keyframes pet-step{from{transform:translate(-3px,0)}to{transform:translate(4px,-4px)}}
+@keyframes pet-flap{to{transform:rotate(-11deg) translateY(-3px)}}
+@keyframes pet-sleep{0%,100%{transform:rotate(-8deg) scaleY(.94)}50%{transform:rotate(-8deg) scaleY(.97)}}
+@keyframes pet-dance{from{transform:rotate(-8deg) translateY(-3px)}to{transform:rotate(7deg) translateY(-7px)}}
+@keyframes pet-hop{0%,100%{transform:translateY(0)}45%{transform:translateY(-11px) rotate(-4deg)}}
+@keyframes pet-tilt{50%{transform:rotate(8deg)}}
+@keyframes pet-nibble{to{transform:rotate(8deg)}}
+@keyframes pet-float{50%{transform:translateY(-4px);opacity:.65}}
+@keyframes pet-peek{50%{transform:translateY(29%) scaleX(var(--pet-direction,1))}}
+@media(max-width:700px){.swan-pet{--pet-size:62px}.swan-pet .pet-whisper{max-width:143px}}
+.swan-pet.pet-paused *{animation:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){.swan-pet,.swan-pet *{animation:none!important;transition:none!important}}
+/* AI: tombol kecil dan reaksi saat berpikir/berbicara. */
+.swan-pet .pet-ai-settings{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}
+.swan-pet .pet-ai-settings button,.swan-pet .pet-ai-settings a{padding:5px 7px;border-radius:8px;border:1px solid var(--line);background:var(--control,var(--glass));color:var(--ink);font-size:10px;min-height:30px}
+.swan-pet .pet-ai-settings button[aria-pressed=true]{border-color:var(--ink);font-weight:600}
+.swan-pet .pet-ai-status{font-size:11px;color:var(--muted);margin:4px 0}
+.swan-pet .pet-chat-log{max-height:140px;margin-top:7px}
+.swan-pet.pet-speaking .pet-beak{animation:pet-nibble .18s ease-in-out infinite alternate;transform-origin:92px 26px}
+.swan-pet.pet-thinking .pet-character{animation:pet-tilt 1.6s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.swan-pet.pet-speaking .pet-beak,.swan-pet.pet-thinking .pet-character{animation:none!important}}
+.swan-pet.pet-paused .pet-beak,.swan-pet.pet-paused .pet-character{animation:none!important}
